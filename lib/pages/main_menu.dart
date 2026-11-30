@@ -4,7 +4,7 @@ import 'package:get/state_manager.dart';
 import 'package:pasflutterapp/controller/mainmenu_controller.dart';
 
 class MainMenuPage extends StatelessWidget {
-  new({super.key});
+  MainMenuPage({super.key});
 
   final controller = Get.put(MainMenuController());
   @override
@@ -24,7 +24,7 @@ class MainMenuPage extends StatelessWidget {
             ),
             BottomNavigationBarItem(
             icon: Icon(Icons.history_outlined),
-            label: "History",
+            label: "Feat",
             ),
             BottomNavigationBarItem(
             icon: Icon(Icons.person_2_outlined),

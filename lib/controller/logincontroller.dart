@@ -24,7 +24,6 @@ class LoginController extends GetxController {
           "password" : txtpassword.text.toString()
         });
 
-        isLoading.value = false;
         if(response.statusCode == 200)
         {
           loginModel.value = loginModelFromJson(response.body);
@@ -32,10 +31,9 @@ class LoginController extends GetxController {
           if(loginModel.value?.status == true)
           {
             Get.snackbar("Pesan", loginModel.value?.message ?? "BERHASIL");
-            Get.offNamed(Routes.main_menu);
+            Get.offAllNamed(Routes.main_menu);
           }else{
-            Get.snackbar("PESAN", loginModel.value?.message?? "GAGAL");
-
+            Get.snackbar("PESAN", loginModel.value?.message ?? "GAGAL");
           }
         }else{
           Get.snackbar("Gagal", "Cek Internet Connection");
@@ -44,6 +42,10 @@ class LoginController extends GetxController {
       catch(e)
       {
         Get.snackbar("GAGAL", e.toString());
+      }
+      finally
+      {
+        isLoading.value = false;
       }
     }
   }

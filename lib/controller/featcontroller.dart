@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:pasflutterapp/models/featmodel.dart';
 import 'package:http/http.dart' as http;
+import 'package:pasflutterapp/models/team_model.dart';
 
 class FeatPageController extends GetxController {
   var isLoading = false.obs;
@@ -15,8 +15,10 @@ class FeatPageController extends GetxController {
   void load() async {
     try {
       isLoading.value = true;
-      final url = Uri.parse("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Barcelona");
-      
+      final url = Uri.parse(
+        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League",
+      );
+
       final response = await http.get(url);
 
       if (response.statusCode == 200) {

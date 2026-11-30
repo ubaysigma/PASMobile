@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 
 class Loginpage extends StatelessWidget {
-  new({super.key});
+  Loginpage({super.key});
 
   final controller = Get.put(LoginController());
 
@@ -18,9 +18,9 @@ class Loginpage extends StatelessWidget {
         child: Column(
           children: [
             Mytextfield(hint: "Username", controller: controller.txtusername),
-            Mytextfield(hint: "Password", controller: controller.txtpassword),
+            Mytextfield(hint: "Password", controller: controller.txtpassword, isPassword: true),
             Obx(() => controller.isLoading.value ? Center(child: CircularProgressIndicator(),):
-            MyButton(text: "Enter", onPressed: ()
+            MyButton(text: "Login", onPressed: ()
             {
               controller.login();
             },)

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
-  const new({super.key});
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class ProfilePage extends StatelessWidget {
                       leading: Icon(Icons.info_outline),
                       title: Text("Bio Singkat"),
                       subtitle: Text(
-                        "Sedang Membuat Contekan",
+                        "INI PAS",
                       ),
                     ),
                   ],

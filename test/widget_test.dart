@@ -1,30 +1,66 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:get/get.dart';
+import 'package:pasflutterapp/controller/detailmakanan_controller.dart';
 import 'package:pasflutterapp/main.dart';
+import 'package:pasflutterapp/models/makananmodel.dart';
+import 'package:pasflutterapp/models/team_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  tearDown(() {
+    Get.reset();
+  });
+
+  testWidgets('Login page renders username, password, and Login button', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Login Page'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Username'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Password'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('DetailMakananController computes subtotal, PPN 5%, and total bayar', () {
+    Get.testMode = true;
+    final controller = DetailMakananController();
+    controller.makanan = MakananModel(
+      namaMakanan: 'Nasi Goreng Spesial',
+      hargaMakanan: '25.000',
+      gambarMakanan: 'https://example.com/nasgor.jpg',
+      deskripsiMakanan: 'Nasi goreng spesial',
+    );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final valid = controller.calculatePembayaran(2);
+
+    expect(valid, isTrue);
+    expect(controller.quantity.value, 2);
+    expect(controller.subtotal.value, 50000);
+    expect(controller.banyakPPN.value, 2500);
+    expect(controller.grandTotal.value, 52500);
+  });
+
+  test('PremierLeagueModel parses team JSON fields correctly', () {
+    const sampleJson = '''
+    {
+      "teams": [
+        {
+          "idTeam": "133604",
+          "strTeam": "Arsenal",
+          "strStadium": "Emirates Stadium",
+          "strBadge": "https://example.com/arsenal.png",
+          "strDescriptionEn": "Arsenal Football Club"
+        }
+      ]
+    }
+    ''';
+
+    final model = premierLeagueModelFromJson(sampleJson);
+
+    expect(model.teams.length, 1);
+    expect(model.teams.first.strTeam, 'Arsenal');
+    expect(model.teams.first.strStadium, 'Emirates Stadium');
+    expect(model.teams.first.strBadge, 'https://example.com/arsenal.png');
   });
 }
