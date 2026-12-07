@@ -51,7 +51,6 @@ class MakananController extends GetxController {
     keranjang.removeAt(index);
   }
 
-  // 1. Subtotal: jumlah harga makanan di keranjang
   double get subtotal {
     return keranjang.fold(0.0, (sum, item) => sum + _hargaAngka(item));
   }
@@ -62,7 +61,6 @@ class MakananController extends GetxController {
 
   double get totalAkhir => (subtotal - diskon) + ppn;
 
-  // 5. Konfirmasi dan reset keranjang
   void konfirmasikeranjang() {
     keranjang.clear();
   }

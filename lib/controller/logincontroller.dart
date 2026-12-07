@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:pasflutterapp/models/loginmodel.dart';
 import 'package:http/http.dart' as http;
 import 'package:pasflutterapp/routes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController extends GetxController {
   TextEditingController txtusername = TextEditingController();
@@ -30,6 +31,9 @@ class LoginController extends GetxController {
 
           if(loginModel.value?.status == true)
           {
+            final prefs = await 
+            SharedPreferences.getInstance();
+            await prefs.setString('token', loginModel.value?.token ?? '');
             Get.snackbar("Pesan", loginModel.value?.message ?? "BERHASIL");
             Get.offAllNamed(Routes.main_menu);
           }else{
